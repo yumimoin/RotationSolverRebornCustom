@@ -61,7 +61,7 @@ internal class Service : IDisposable
 		get => GetForceDisableMovement() == 0;
 		set
 		{
-			var realCanMove = value || DataCenter.NoPoslock;
+			var realCanMove = value || DataCenter.MovementLockBypassed;
 			if (_canMove == realCanMove)
 			{
 				return;

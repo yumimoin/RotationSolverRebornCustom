@@ -43,8 +43,19 @@ internal static class MajorUpdater
 
 	private static void OnUpdate(IFramework framework)
 	{
-		if (RotationSolverPlugin.Stopped || !ShouldRunThisCycle(framework, out var isValid))
+		if (RotationSolverPlugin.Stopped)
 		{
+			Service.CanMove = true;
+			return;
+		}
+
+		if (!ShouldRunThisCycle(framework, out var isValid))
+		{
+			// Slidecast timing follows frames even when rotation updates are throttled.
+			if (_wasStateActive && Service.Config.CombatSlidecast)
+			{
+				UpdateMovement(false);
+			}
 			return;
 		}
 
@@ -105,6 +116,26 @@ internal static class MajorUpdater
 		{
 			LogOnce("GateUpdate Exception", ex);
 			return false;
+		}
+	}
+
+	private static void UpdateMovement(bool canDoAction)
+	{
+		try
+		{
+			if (IsValid && DataCenter.IsActivatedIPC())
+			{
+				MovingUpdater.UpdateCanMove(canDoAction);
+			}
+			else
+			{
+				Service.CanMove = true;
+			}
+		}
+		catch (Exception ex)
+		{
+			Service.CanMove = true;
+			LogOnce("MovingUpdater.UpdateCanMove Exception", ex);
 		}
 	}
 
@@ -198,14 +229,7 @@ internal static class MajorUpdater
 				LogOnce("(RSRActivatedCore): ActionUpdater.CanDoAction Exception", ex);
 			}
 
-			try
-			{
-				MovingUpdater.UpdateCanMove(canDoAction);
-			}
-			catch (Exception ex)
-			{
-				LogOnce("(RSRActivatedCore): MovingUpdater.UpdateCanMove Exception", ex);
-			}
+			UpdateMovement(canDoAction);
 
 			if (canDoAction)
 			{

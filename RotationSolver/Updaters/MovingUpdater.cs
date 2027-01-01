@@ -10,21 +10,31 @@ internal static class MovingUpdater
 {
 	internal static unsafe void UpdateCanMove(bool doNextAction)
 	{
-		if (Player.Object == null)
+		var player = Player.Object;
+		if (player == null || Svc.Condition[ConditionFlag.OccupiedInEvent])
 		{
 			Service.CanMove = true;
 			return;
 		}
 
-		if (Svc.Condition?[ConditionFlag.OccupiedInEvent] == true)
+		var slidecast = Service.Config.CombatSlidecast && Svc.Condition[ConditionFlag.InCombat];
+		if (slidecast && player.IsCasting)
+		{
+			Service.CanMove = player.CastActionId == 0 || player.IsDead
+				|| ActionBasicInfo.ActionsNoNeedCasting.Contains(player.CastActionId)
+				|| player.CurrentCastTime >= player.TotalCastTime - Service.Config.SlidecastWindowMs / 1000f;
+			return;
+		}
+
+		if (!Service.Config.PoslockCasting)
 		{
 			Service.CanMove = true;
 			return;
 		}
 
-		if (Svc.Condition?[ConditionFlag.Casting] == true)
+		if (!slidecast && Svc.Condition[ConditionFlag.Casting])
 		{
-			Service.CanMove = ActionBasicInfo.ActionsNoNeedCasting.Contains(Player.Object?.CastActionId ?? 0);
+			Service.CanMove = ActionBasicInfo.ActionsNoNeedCasting.Contains(player.CastActionId);
 			return;
 		}
 
@@ -50,7 +60,7 @@ internal static class MovingUpdater
 			checkCastTime = false;
 		}
 
-		var specialActions = (action != 0 && checkCastTime && Array.IndexOf(ActionBasicInfo.ActionsNoNeedCasting, (uint)action) < 0 && ActionManager.GetAdjustedCastTime(ActionType.Action, (uint)action) > 0)
+		var specialActions = (!slidecast && action != 0 && checkCastTime && Array.IndexOf(ActionBasicInfo.ActionsNoNeedCasting, (uint)action) < 0 && ActionManager.GetAdjustedCastTime(ActionType.Action, (uint)action) > 0)
 							  || (cfgFlame && Service.GetAdjustedActionId(ActionID.FlameThrowerPvE) == action)
 							  || (cfgPassage && Service.GetAdjustedActionId(ActionID.PassageOfArmsPvE) == action)
 							  || (cfgImpro && Service.GetAdjustedActionId(ActionID.ImprovisationPvE) == action);

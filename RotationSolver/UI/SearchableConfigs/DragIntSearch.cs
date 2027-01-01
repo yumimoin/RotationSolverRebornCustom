@@ -44,7 +44,16 @@ internal class DragIntSearch : Searchable
 		var row = M3SettingRow.Begin(Name, SupportingText, controlSize, leadingIcon: RowIcon);
 
 		ImGui.SetCursorScreenPos(row.ControlPosition);
-		if (M3Widgets.SliderInt(ControlId, ref value, Min, Max, value.ToString(), trackWidth))
+		if (_property.Name == nameof(Configs.SlidecastWindowMs))
+		{
+			// ImGui's native slider supports Ctrl+click for exact millisecond input.
+			ImGui.SetNextItemWidth(controlSize.X);
+			if (ImGui.SliderInt(ControlId, ref value, Min, Max, "%d ms", ImGuiSliderFlags.AlwaysClamp))
+			{
+				Value = value;
+			}
+		}
+		else if (M3Widgets.SliderInt(ControlId, ref value, Min, Max, value.ToString(), trackWidth))
 		{
 			Value = value;
 		}

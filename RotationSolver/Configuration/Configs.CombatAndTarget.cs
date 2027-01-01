@@ -113,6 +113,20 @@ internal partial class Configs
 	Filter = UiInformation)]
 	private static readonly bool _showInfoOnToast = false;
 
+	[UI("滑步咏唱",
+		Description = "战斗中咏唱技能时锁定移动，进入滑步时间后解锁。优先于「咏唱时锁定移动」，仍可使用原有解锁键。",
+		Filter = AutoActionUsage, Section = 5)]
+	public bool CombatSlidecast { get; set; }
+
+	[UI("滑步时间（毫秒）", Parent = nameof(CombatSlidecast),
+		Description = "剩余咏唱时间不超过此值时允许移动。按住 Ctrl 并左键点击滑条可精确输入。0 表示锁到咏唱结束，设置过大可能打断咏唱。")]
+	[Range(0, 1000, ConfigUnitType.None, 1)]
+	public int SlidecastWindowMs
+	{
+		get;
+		set => field = Math.Clamp(value, 0, 1000);
+	} = 500;
+
 	[ConditionBool, UI("咏唱时锁定移动",
 	Description = "咏唱时以及使用下方勾选的技能时阻止角色移动。",
 	Filter = Extra)]

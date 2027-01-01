@@ -209,12 +209,12 @@ internal static partial class DataCenter
 	public static Dictionary<string, DateTime> SystemWarnings { get; set; } = [];
 	public static bool HoldingRestore = false;
 
-	internal static bool NoPoslock => Svc.Condition[ConditionFlag.OccupiedInEvent]
-									  || !Service.Config.PoslockCasting
-									  || Svc.KeyState[Service.Config.PoslockModifier.ToVirtual()]
-									  || Svc.GamepadState.Raw(Dalamud.Game.ClientState.GamePad.GamepadButtons.R1) >=
-									  0.5f
-									  || (Service.Config.PosLockMouse && InputManager.IsLeftMouseDown() && InputManager.IsRightMouseDown());
+	internal static bool NoPoslock => !Service.Config.PoslockCasting || MovementLockBypassed;
+
+	internal static bool MovementLockBypassed => Svc.Condition[ConditionFlag.OccupiedInEvent]
+		|| Svc.KeyState[Service.Config.PoslockModifier.ToVirtual()]
+		|| Svc.GamepadState.Raw(Dalamud.Game.ClientState.GamePad.GamepadButtons.R1) >= 0.5f
+		|| (Service.Config.PosLockMouse && InputManager.IsLeftMouseDown() && InputManager.IsRightMouseDown());
 
 	private static long _effectEndTick = long.MinValue;
 
