@@ -3,7 +3,7 @@
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Melee/Samurai/SAM_Reborn.cs")]
 
-public sealed class SAM_Reborn : SamuraiRotation
+public sealed partial class SAM_Reborn : SamuraiRotation
 {
 	#region Config Options
 
@@ -188,6 +188,11 @@ public sealed class SAM_Reborn : SamuraiRotation
 	#region GCD Logic
 	protected override bool GeneralGCD(out IAction? act)
 	{
+		if (TryKaeshi(out act, out var reserveKaeshi))
+		{
+			return true;
+		}
+
 		var isTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
 
 		if (OgiNamikiriPvE.CanUse(out act) && OgiNamikiriPvE.Target.Target != null)
@@ -250,17 +255,7 @@ public sealed class SAM_Reborn : SamuraiRotation
 			return true;
 		}
 
-		if (TendoKaeshiGokenPvE.CanUse(out act, skipAoeCheck: true))
-		{
-			return true;
-		}
-
 		if (TendoGokenPvE.CanUse(out act, skipComboCheck: true))
-		{
-			return true;
-		}
-
-		if (KaeshiGokenPvE.CanUse(out act, skipComboCheck: true, skipAoeCheck: true))
 		{
 			return true;
 		}
@@ -347,17 +342,6 @@ public sealed class SAM_Reborn : SamuraiRotation
 		}
 
 		if (MidareSetsugekkaPvE.CanUse(out act, skipComboCheck: true))
-		{
-			return true;
-		}
-
-		// use 2nd finisher combo spell first
-		if (KaeshiSetsugekkaPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (TendoKaeshiSetsugekkaPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -461,7 +445,7 @@ public sealed class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		if (!HasMeikyoShisui && !TsubamegaeshiActionReady)
+		if (!HasMeikyoShisui && !reserveKaeshi)
 		{
 			if (HakazePvE.CanUse(out act))
 			{

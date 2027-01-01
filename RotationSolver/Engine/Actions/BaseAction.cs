@@ -200,6 +200,7 @@ public class BaseAction : IBaseAction
 	{
 		act = this;
 
+		LastRejection = null;
 		ActionTracer.Try(this);
 
 		if (IBaseAction.ActionPreview)
@@ -218,17 +219,17 @@ public class BaseAction : IBaseAction
 
 		if (!Info.BasicCheck(skipStatusProvideCheck, skipStatusNeed, skipComboCheck, skipCastingCheck, checkActionManagerDirectly, targetOverride))
 		{
-			return ActionTracer.Reject(this, "BasicCheck");
+			return Reject("BasicCheck");
 		}
 
 		if (!Cooldown.CooldownCheck(usedUp, gcdCountForAbility))
 		{
-			return ActionTracer.Reject(this, "Cooldown");
+			return Reject("Cooldown");
 		}
 
 		if (Setting.SpecialType == SpecialActionType.MeleeRangedAttack && IActionHelper.IsLastAction(IActionHelper.MovingActions))
 		{
-			return ActionTracer.Reject(this, "MeleeRangedAfterMove");
+			return Reject("MeleeRangedAfterMove");
 		}
 
 		if (!skipTTKCheck)
@@ -237,20 +238,29 @@ public class BaseAction : IBaseAction
 			{
 				if (!IsTimeToKillValid())
 				{
-					return ActionTracer.Reject(this, "TTKBelowThreshold");
+					return Reject("TTKBelowThreshold");
 				}
 			}
 		}
 		PreviewTarget = TargetInfo.FindTarget(skipAoeCheck, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetOverride, targetFilter);
 		if (PreviewTarget == null)
 		{
-			return ActionTracer.Reject(this, "NoTarget");
+			return Reject("NoTarget");
 		}
 
 		Target = PreviewTarget.Value;
 
 		ActionTracer.Accept(this);
 		return true;
+	}
+
+	// The rotation can inspect a failed check without enabling full frame tracing.
+	internal string? LastRejection { get; private set; }
+
+	private bool Reject(string reason)
+	{
+		LastRejection = reason;
+		return ActionTracer.Reject(this, reason);
 	}
 
 	private bool IsTimeToKillValid()

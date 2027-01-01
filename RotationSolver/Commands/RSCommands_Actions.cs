@@ -139,7 +139,13 @@ namespace RotationSolver.Commands
 
 				var pulse = CapturePulseSlots(nextAction);
 
-				if (nextAction.Use())
+				var used = nextAction.Use();
+				if (DataCenter.CurrentRotation is Rotations.Melee.Samurai.SAM_Reborn sam)
+				{
+					sam.RecordKaeshiUse(nextAction, used);
+				}
+
+				if (used)
 				{
 
 					_lastActionID = nextAction.AdjustedID;
