@@ -11,6 +11,14 @@ https://raw.githubusercontent.com/yumimoin/RotationSolverRebornCustom/main/plugi
 
 为兼容原版 AutoDuty，本项目沿用内部名 `RotationSolver`。安装前请先停用同名开发插件并移除其加载路径，避免与其他来源的 RSR 同时加载。使用 `/rsr` 或 `/rotation` 打开设置。
 
+## 为什么有两个版本号？
+
+GitHub 和插件界面显示 **`7.5.8.13c`**。数字部分沿用上游 RSR 的版本号 `7.5.8.13`，方便对照原版源码和更新记录。小写 `c` 取自 Custom，表示这是基于该版本的个人修改版。
+
+橙月安装器显示 **`7.5.8.15`**。橙月用 `System.Version` 解析和比较版本号，无法识别末尾的字母 `c`。由于本仓库上一版已使用 `7.5.8.14`，本次将内部版本号递增到 `7.5.8.15`，让已安装上一版的用户也能收到更新。
+
+这两个编号对应同一个安装包。查看更新记录时请以 GitHub 标签 `7.5.8.13c` 为准。
+
 ## 修改内容
 
 2027-01-01，yumimoin 基于 [上游 7.5.8.13](https://github.com/FFXIV-CombatReborn/RotationSolverReborn/tree/7.5.8.13) 发布 7.5.8.13c 个人修改版。感谢 The Combat Reborn Team 和原项目贡献者。修改由本仓库维护，请将相关反馈提交至本仓库。
@@ -30,7 +38,7 @@ dotnet build RotationSolver/RotationSolver.csproj -c Release --no-restore
 ./package.ps1 7.5.8.13c
 ```
 
-本版显示版本为 7.5.8.13c。橙月的安装与更新使用纯数字版本 7.5.8.15，保证从 7.5.8.14 正常升级。发布新版本时递增项目中的 Version，将 InformationalVersion 设为发布标签，并同步更新插件简介。工作流校验 API 与版本后发布安装包，并更新 main 分支的订阅清单。首次发布使用本地 API 15 构建的安装包。
+发布新版本时递增项目中的 Version，将 InformationalVersion 设为发布标签，并同步更新插件简介。工作流校验 API 与版本后发布安装包，并更新 main 分支的订阅清单。首次发布使用本地 API 15 构建的安装包。
 
 ## 许可
 
