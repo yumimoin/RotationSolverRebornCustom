@@ -15,13 +15,12 @@ https://raw.githubusercontent.com/yumimoin/RotationSolverRebornCustom/main/plugi
 
 GitHub 和插件界面显示 **`7.5.8.13c`**。数字部分沿用上游 RSR 的版本号 `7.5.8.13`，方便对照原版源码和更新记录。小写 `c` 取自 Custom，表示这是基于该版本的个人修改版。
 
-橙月安装器显示 **`7.5.8.15`**。橙月用 `System.Version` 解析和比较版本号，无法识别末尾的字母 `c`。由于本仓库上一版已使用 `7.5.8.14`，本次将内部版本号递增到 `7.5.8.15`，让已安装上一版的用户也能收到更新。
-
-这两个编号对应同一个安装包。查看更新记录时请以 GitHub 标签 `7.5.8.13c` 为准。
+橙月安装器显示 **`7.5.8.15`**。橙月用 `System.Version` 解析和比较版本号，无法识别末尾的字母 `c`。版本号 `7.5.8.14`，与`7.5.8.15`对应同一个安装包。
+查看更新记录时请以 GitHub 标签 `7.5.8.13c` 为准。
 
 ## 修改内容
 
-2027-01-01，yumimoin 基于 [上游 7.5.8.13](https://github.com/FFXIV-CombatReborn/RotationSolverReborn/tree/7.5.8.13) 发布 7.5.8.13c 个人修改版。感谢 The Combat Reborn Team 和原项目贡献者。修改由本仓库维护，请将相关反馈提交至本仓库。
+2027-01-01，yumimoin 基于 [上游 7.5.8.13](https://github.com/FFXIV-CombatReborn/RotationSolverReborn/tree/7.5.8.13) 发布 7.5.8.13c 个人修改版。感谢 The Combat Reborn Team 和原项目贡献者。
 
 - 增加武士彼岸花白名单和可编辑的持续伤害限制名单。
 - 增加按职业设置的战斗中自动进食功能。食物效果不足 5 分钟时尝试续食。
