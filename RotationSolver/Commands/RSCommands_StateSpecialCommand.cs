@@ -392,7 +392,18 @@ namespace RotationSolver.Commands
 
 			if (Service.Config.ShowToggledSettingInChat)
 			{
-				Svc.Chat.Print($"当前模式：{stateType.ToStateString()}");
+				var mode = stateType switch
+				{
+					StateCommandType.Auto => $"自动（{DataCenter.TargetingType.GetDescription()}）",
+					StateCommandType.TargetOnly => $"自选（{DataCenter.TargetingType.GetDescription()}）",
+					StateCommandType.Manual => "手动",
+					StateCommandType.Off => "关闭",
+					StateCommandType.AutoDuty => $"AutoDuty（{DataCenter.TargetingType.GetDescription()}）",
+					StateCommandType.Henched => "外部",
+					StateCommandType.PvP => "PvP",
+					_ => stateType.ToStateString(),
+				};
+				Svc.Chat.Print($"当前模式：{mode}");
 			}
 
 			DataCenter.IpcOverrides = DataCenter.State ? ipcOverrides : null;

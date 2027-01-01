@@ -44,13 +44,13 @@ public enum TargetingType
 	/// <summary>
 	/// Find the target whose max HP is highest.
 	/// </summary>
-	[Description("高最大 HP")]
+	[Description("最大HP 高")]
 	HighMaxHP,
 
 	/// <summary>
 	/// Find the target whose max HP is lowest.
 	/// </summary>
-	[Description("低最大 HP")]
+	[Description("最大HP 低")]
 	LowMaxHP,
 
 	/// <summary>
@@ -68,18 +68,18 @@ public enum TargetingType
 	/// <summary>
 	/// PVP: Find the nearest Healer.
 	/// </summary>
-	[Description("PvP 中优先攻击治疗者")]
+	[Description("优先治疗")]
 	PvPHealers,
 
 	/// <summary>
 	/// PVP: Find the nearest Tank.
 	/// </summary>
-	[Description("PvP 中优先攻击坦克")]
+	[Description("优先坦克")]
 	PvPTanks,
 
 	/// <summary>
 	/// PVP: Find the nearest DPS.
 	/// </summary>
-	[Description("PvP 中优先攻击 DPS")]
+	[Description("优先进攻")]
 	PvPDPS
 }
