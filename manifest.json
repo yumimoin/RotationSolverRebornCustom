@@ -1,0 +1,29 @@
+{
+  "Author": "The Combat Reborn Team / yumimoin",
+  "Name": "Rotation Solver Reborn",
+  "InternalName": "RotationSolver",
+  "RepoUrl": "https://github.com/yumimoin/RotationSolverRebornCustom",
+  "Description": "逐帧分析战斗信息，推荐当前最合适的技能。\n\n插件会综合队员和敌人的状态、技能冷却时间、体力与魔力、角色位置、敌人咏唱、连击状态、战斗时长及角色等级等信息，在热键栏高亮推荐技能，也可按设置自动执行。\n\n本插件主要面向日常战斗。零式和绝境战中的特殊机制需要自行判断，请谨慎使用。",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "TestingDalamudApiLevel": 15,
+  "Tags": [
+    "combat",
+    "rotation",
+    "auto",
+    "solver",
+    "pve",
+    "pvp"
+  ],
+  "CategoryTags": [
+    "jobs"
+  ],
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0,
+  "IsTestingExclusive": false,
+  "IconUrl": "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/RSR_Icon.png",
+  "Punchline": "个人修改版 · 彼岸花白名单、自动食物与中文提示",
+  "AcceptsFeedback": false
+}

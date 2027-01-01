@@ -1,0 +1,51 @@
+name: Publish RSRC
+on:
+  push:
+    tags: ['*.*.*.*']
+permissions:
+  contents: write
+concurrency: rsrc-release
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        if: github.ref_name != '7.5.8.14'
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and check package
+        shell: pwsh
+        run: |
+          $v = $env:GITHUB_REF_NAME
+          if ($v -eq '7.5.8.14') {
+            if ((Get-FileHash bootstrap/7.5.8.14.zip).Hash -ne '9F40C84423D49462205821AAA81EC21F0041151AA5B01E9CE3C54C7F7C3EB955') { throw 'Bootstrap checksum mismatch' }
+            Copy-Item bootstrap/7.5.8.14.zip latest.zip
+            ./package.ps1 $v -FromArchive
+          } else {
+            $env:DALAMUD_HOME = Join-Path $env:RUNNER_TEMP 'dalamud'
+            Invoke-WebRequest https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile sdk.zip
+            Expand-Archive sdk.zip $env:DALAMUD_HOME
+            if ([Reflection.AssemblyName]::GetAssemblyName("$env:DALAMUD_HOME/Dalamud.dll").Version.Major -ne 15) { throw 'API 15 required' }
+            dotnet restore RotationSolver/RotationSolver.csproj --locked-mode
+            if ($LASTEXITCODE) { throw 'Restore failed' }
+            dotnet build RotationSolver/RotationSolver.csproj -c Release --no-restore
+            if ($LASTEXITCODE) { throw 'Build failed' }
+            ./package.ps1 $v
+          }
+      - name: Publish release and feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $v = $env:GITHUB_REF_NAME
+          git fetch origin main
+          if ((git rev-parse origin/main) -ne (git rev-parse HEAD)) { throw 'Tag must target main HEAD' }
+          gh release create $v latest.zip --verify-tag --title "RSRC $v" --notes "Rotation Solver Reborn 个人修改版 $v"
+          if ($LASTEXITCODE) { throw 'Release failed' }
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add pluginmaster.json
+          git commit -m "Update plugin feed for $v"
+          if ($LASTEXITCODE) { throw 'Could not commit feed' }
+          git push origin HEAD:main
