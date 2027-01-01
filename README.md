@@ -13,7 +13,7 @@ https://raw.githubusercontent.com/yumimoin/RotationSolverRebornCustom/main/plugi
 
 ## 修改内容
 
-2027-01-01，yumimoin 基于 [上游 7.5.8.13](https://github.com/FFXIV-CombatReborn/RotationSolverReborn/tree/7.5.8.13) 发布 7.5.8.14 个人修改版。感谢 The Combat Reborn Team 和原项目贡献者。修改由本仓库维护，请将相关反馈提交至本仓库。
+2027-01-01，yumimoin 基于 [上游 7.5.8.13](https://github.com/FFXIV-CombatReborn/RotationSolverReborn/tree/7.5.8.13) 发布 7.5.8.13c 个人修改版。感谢 The Combat Reborn Team 和原项目贡献者。修改由本仓库维护，请将相关反馈提交至本仓库。
 
 - 增加武士彼岸花白名单和可编辑的持续伤害限制名单。
 - 增加按职业设置的战斗中自动进食功能。食物效果不足 5 分钟时尝试续食。
@@ -27,10 +27,10 @@ Windows x64、.NET 10 SDK、Dalamud API 15。将 DALAMUD_HOME 指向含 Dalamud.
 ```powershell
 dotnet restore RotationSolver/RotationSolver.csproj --locked-mode
 dotnet build RotationSolver/RotationSolver.csproj -c Release --no-restore
-./package.ps1 7.5.8.14
+./package.ps1 7.5.8.13c
 ```
 
-发布新版本时同步更新项目版本号，推送同名四段数字标签。工作流校验 API 与版本后发布安装包，并更新 main 分支的订阅清单。首次发布使用本地 API 15 构建的安装包。
+本版显示版本为 7.5.8.13c。橙月的安装与更新使用纯数字版本 7.5.8.15，保证从 7.5.8.14 正常升级。发布新版本时递增项目中的 Version，将 InformationalVersion 设为发布标签，并同步更新插件简介。工作流校验 API 与版本后发布安装包，并更新 main 分支的订阅清单。首次发布使用本地 API 15 构建的安装包。
 
 ## 许可
 

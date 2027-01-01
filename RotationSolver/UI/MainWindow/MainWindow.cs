@@ -38,7 +38,7 @@ public partial class MainWindow : Window
 
 	internal sealed class DiagInfo(DalamudStartInfo startInfo)
 	{
-		public string RSRVersion { get; } = typeof(MainWindow).Assembly.GetName().Version?.ToString() ?? "?.?.?";
+		public string RSRVersion { get; } = RotationSolverPlugin.DisplayVersion;
 		public GameVersion? GameVersion { get; } = startInfo.GameVersion;
 		public string Platform { get; } = startInfo.Platform.ToString();
 		public ClientLanguage Language { get; } = startInfo.Language;

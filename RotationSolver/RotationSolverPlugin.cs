@@ -36,6 +36,8 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 	private static UpdateNotesWindow? _updateNotesWindow;
 
 	private static readonly List<IDisposable> _dis = [];
+	internal static string DisplayVersion { get; } = typeof(RotationSolverPlugin).Assembly
+		.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "未知";
 	public static string Name => "Rotation Solver Reborn";
 	internal static readonly List<DrawingHighlightHotbarBase> _drawingElements = [];
 
@@ -96,7 +98,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 		M3Tooltip.Handler = ImguiTooltips.ShowTooltip;
 
 		M3Brand.Name = Name;
-		M3Brand.Version = typeof(RotationSolverPlugin).Assembly.GetName().Version?.ToString() ?? string.Empty;
+		M3Brand.Version = RotationSolverPlugin.DisplayVersion;
 		M3Brand.FallbackIcon = FontAwesomeIcon.Fire;
 		M3Brand.LogoCornerFraction = 0.047f;
 		M3Brand.SetLogoResource(typeof(RotationSolverPlugin).Assembly, "RotationSolver.Images.Logo.png");
@@ -322,7 +324,7 @@ public sealed class RotationSolverPlugin : IAsyncDalamudPlugin
 	internal static void ChangeUITranslation()
 	{
 		_mainWindow!.WindowName = Name + " "
-			+ (typeof(MainWindow).Assembly.GetName().Version?.ToString() ?? "?.?.?") + "###rsrCustomConfigWindow";
+			+ (RotationSolverPlugin.DisplayVersion) + "###rsrCustomConfigWindow";
 
 		RSCommands.Disable();
 		RSCommands.Enable();

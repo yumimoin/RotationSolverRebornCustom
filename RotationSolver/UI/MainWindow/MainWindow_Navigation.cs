@@ -599,7 +599,7 @@ public partial class MainWindow
 
 		if (_cachedDiagInfo == null)
 		{
-			_ = diagInfo.AppendLine($"Rotation Solver Reborn v{typeof(MainWindow).Assembly.GetName().Version?.ToString() ?? "?.?.?"}");
+			_ = diagInfo.AppendLine($"Rotation Solver Reborn v{RotationSolverPlugin.DisplayVersion}");
 			_ = diagInfo.AppendLine("获取 Dalamud 启动信息失败。");
 		}
 		else

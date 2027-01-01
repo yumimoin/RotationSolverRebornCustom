@@ -2,7 +2,9 @@
 	<PropertyGroup>
 		<AssemblyName>RotationSolver</AssemblyName>
 		<RootNamespace>RotationSolver</RootNamespace>
-		<Version>7.5.8.14</Version>
+		<Version>7.5.8.15</Version>
+		<InformationalVersion>7.5.8.13c</InformationalVersion>
+		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 		<Description>Based on the pve combat information in one frame, find the best action.</Description>
 		<TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
 		<SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>

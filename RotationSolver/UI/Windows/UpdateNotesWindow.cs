@@ -39,7 +39,7 @@ internal sealed class UpdateNotesWindow : Window
 		new("鸣谢", FontAwesomeIcon.Heart),
 	];
 
-	private readonly string _currentVersion = typeof(UpdateNotesWindow).Assembly.GetName().Version?.ToString() ?? "0.0.0.0";
+	private readonly string _currentVersion = RotationSolverPlugin.DisplayVersion;
 
 	private readonly M3HeroHeader _hero = new()
 	{
