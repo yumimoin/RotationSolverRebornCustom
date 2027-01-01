@@ -8,7 +8,7 @@ namespace RotationSolver.Commands
 {
 	public static partial class RSCommands
 	{
-		public static string _stateString = "已关闭", _specialString = string.Empty;
+		public static string _stateString = StateCommandType.Off.ToStateString(), _specialString = string.Empty;
 
 		internal static string EntryString => $"{_stateString}{(DataCenter.SpecialTimeLeft < 0 ? string.Empty : $" - {_specialString}: {DataCenter.SpecialTimeLeft:F2}s")}";
 
@@ -390,26 +390,13 @@ namespace RotationSolver.Commands
 				Service.CanMove = true;
 			}
 
+			_stateString = stateType.ToStateString();
 			if (Service.Config.ShowToggledSettingInChat)
 			{
-				var mode = stateType switch
-				{
-					StateCommandType.Auto => $"自动（{DataCenter.TargetingType.GetDescription()}）",
-					StateCommandType.TargetOnly => $"自选（{DataCenter.TargetingType.GetDescription()}）",
-					StateCommandType.Manual => "手动",
-					StateCommandType.Off => "关闭",
-					StateCommandType.AutoDuty => $"AutoDuty（{DataCenter.TargetingType.GetDescription()}）",
-					StateCommandType.Henched => "外部",
-					StateCommandType.PvP => "PvP",
-					_ => stateType.ToStateString(),
-				};
-				Svc.Chat.Print($"当前模式：{mode}");
+				Svc.Chat.Print(_stateString);
 			}
 
 			DataCenter.IpcOverrides = DataCenter.State ? ipcOverrides : null;
-			_stateString = stateType == StateCommandType.AutoDuty && autodutyTargeting.HasValue
-				? $"{stateType.ToStateString()}（{autodutyTargeting.Value.GetDescription()}）"
-				: stateType.ToStateString();
 			UpdateToast();
 		}
 		public static void DoSpecialCommandType(SpecialCommandType specialType, bool sayout = true)

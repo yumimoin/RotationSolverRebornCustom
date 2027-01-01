@@ -4,17 +4,18 @@
 	{
 		public static string ToStateString(this StateCommandType stateType)
 		{
-			return stateType switch
+			var mode = stateType switch
 			{
-				StateCommandType.Auto => $"自动选定目标（{DataCenter.TargetingType.GetDescription()}）",
-				StateCommandType.TargetOnly => $"仅自动选定目标（{DataCenter.TargetingType.GetDescription()}）",
-				StateCommandType.Manual => "手动选定目标",
-				StateCommandType.Off => "已关闭",
-				StateCommandType.AutoDuty => "AutoDuty 接管",
-				StateCommandType.Henched => "外部插件选定目标",
-				StateCommandType.PvP => "PvP 模式",
+				StateCommandType.Auto => $"自动（{DataCenter.TargetingType.GetDescription()}）",
+				StateCommandType.TargetOnly => $"自选（{DataCenter.TargetingType.GetDescription()}）",
+				StateCommandType.Manual => "手动",
+				StateCommandType.Off => "关闭",
+				StateCommandType.AutoDuty => $"AutoDuty（{DataCenter.TargetingType.GetDescription()}）",
+				StateCommandType.Henched => "外部",
+				StateCommandType.PvP => "PvP",
 				_ => stateType.ToString(),
 			};
+			return $"当前模式：{mode}";
 		}
 
 		public static string ToSpecialString(this SpecialCommandType specialType)
