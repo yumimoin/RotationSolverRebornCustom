@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/yumimoin/RotationSolverRebornCustom/main/plugi
 
 GitHub 和插件界面显示 **`7.5.8.13c`**。数字部分沿用上游 RSR 的版本号 `7.5.8.13`，方便对照原版源码和更新记录。小写 `c` 取自 Custom，表示这是基于该版本的个人修改版。
 
-只有跟进上游 RSR 新版本时才会改变显示版本。日常更新沿用相同的显示版本，只递增橙月识别的纯数字安装版本。当前安装版本为 **`7.5.8.17`**。请通过 [GitHub Releases](https://github.com/yumimoin/RotationSolverRebornCustom/releases) 区分同一显示版本的不同安装包。
+只有跟进上游 RSR 新版本时才会改变显示版本。日常更新沿用相同的显示版本，只递增橙月识别的纯数字安装版本。当前安装版本为 **`7.5.8.18`**。请通过 [GitHub Releases](https://github.com/yumimoin/RotationSolverRebornCustom/releases) 区分同一显示版本的不同安装包。
 
 ## 修改内容
 

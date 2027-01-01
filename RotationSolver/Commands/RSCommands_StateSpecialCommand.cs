@@ -10,7 +10,9 @@ namespace RotationSolver.Commands
 	{
 		public static string _stateString = StateCommandType.Off.ToStateString(), _specialString = string.Empty;
 
-		internal static string EntryString => $"{_stateString}{(DataCenter.SpecialTimeLeft < 0 ? string.Empty : $" - {_specialString}: {DataCenter.SpecialTimeLeft:F2}s")}";
+		private const string ModePrefix = "当前模式：";
+		internal static string EntryString => ModePrefix + DtrEntryString;
+		internal static string DtrEntryString => $"{_stateString}{(DataCenter.SpecialTimeLeft < 0 ? string.Empty : $" - {_specialString}: {DataCenter.SpecialTimeLeft:F2}s")}";
 
 		private static string _lastToastMessage = string.Empty;
 
@@ -393,7 +395,7 @@ namespace RotationSolver.Commands
 			_stateString = stateType.ToStateString();
 			if (Service.Config.ShowToggledSettingInChat)
 			{
-				Svc.Chat.Print(_stateString);
+				Svc.Chat.Print(ModePrefix + _stateString);
 			}
 
 			DataCenter.IpcOverrides = DataCenter.State ? ipcOverrides : null;

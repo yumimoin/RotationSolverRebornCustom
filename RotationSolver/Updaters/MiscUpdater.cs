@@ -33,7 +33,7 @@ internal static class MiscUpdater
 			return;
 		}
 
-		var showStr = RSCommands.EntryString;
+		var showStr = RSCommands.DtrEntryString;
 		if (string.IsNullOrEmpty(showStr))
 		{
 			HideEntry();

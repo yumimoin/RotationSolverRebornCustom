@@ -4,7 +4,7 @@
 	{
 		public static string ToStateString(this StateCommandType stateType)
 		{
-			var mode = stateType switch
+			return stateType switch
 			{
 				StateCommandType.Auto => $"自动（{DataCenter.TargetingType.GetDescription()}）",
 				StateCommandType.TargetOnly => $"自选（{DataCenter.TargetingType.GetDescription()}）",
@@ -15,7 +15,7 @@
 				StateCommandType.PvP => "PvP",
 				_ => stateType.ToString(),
 			};
-			return $"当前模式：{mode}";
+
 		}
 
 		public static string ToSpecialString(this SpecialCommandType specialType)
