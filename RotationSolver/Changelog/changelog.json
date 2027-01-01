@@ -1,6 +1,14 @@
 {
-  "tagline": "Just minor updates til Evercold",
+  "tagline": "翻译文本修正",
   "entries": [
+    {
+      "version": "7.5.8.13c",
+      "title": "翻译文本修正",
+      "date": "2027-01-01",
+      "sections": [
+        { "title": "基本信息", "icon": "Bug", "items": ["翻译文本修正"] }
+      ]
+    },
     {
       "version": "7.5.8.11",
       "title": "Ground heal fixes",

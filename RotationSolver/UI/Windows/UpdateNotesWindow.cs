@@ -39,7 +39,7 @@ internal sealed class UpdateNotesWindow : Window
 		new("鸣谢", FontAwesomeIcon.Heart),
 	];
 
-	private readonly string _currentVersion = RotationSolverPlugin.DisplayVersion;
+	private readonly string _currentVersion = typeof(UpdateNotesWindow).Assembly.GetName().Version!.ToString();
 
 	private readonly M3HeroHeader _hero = new()
 	{
@@ -261,7 +261,7 @@ internal sealed class UpdateNotesWindow : Window
 			drawList.AddText(new Vector2(textX, textY + titleSize.Y + (2f * scale)), M3.U32(s.Primary), subtitle);
 		}
 
-		var versionLabel = $"v{_currentVersion}";
+		var versionLabel = $"v{RotationSolverPlugin.DisplayVersion}";
 		var newLabel = _newCount == 1 ? "1 条新更新" : $"{_newCount} 条新更新";
 		var versionSize = M3Widgets.PillSize(versionLabel);
 		var newSize = _newCount > 0 ? M3Widgets.PillSize(newLabel, FontAwesomeIcon.Star) : Vector2.Zero;

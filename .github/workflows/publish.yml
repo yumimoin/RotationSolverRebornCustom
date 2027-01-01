@@ -2,14 +2,14 @@ name: Publish RSRC
 on:
   workflow_dispatch:
   push:
-    tags: ['*.*.*.*']
+    tags: ['[0-9]*.*.*.*']
 permissions:
   contents: write
 concurrency: rsrc-release
 jobs:
   publish:
-    # 7.5.8.13c was built against the local CN API 15 SDK and published manually.
-    if: github.ref_name != '7.5.8.13c'
+    # This package was already built against the local CN API 15 SDK.
+    if: github.ref_name != '7.5.8.16'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +45,9 @@ jobs:
           git fetch origin main
           if ((git rev-parse origin/main) -ne (git rev-parse HEAD)) { throw 'Tag must target main HEAD' }
           if ($env:GITHUB_REF_TYPE -ne 'tag') { throw 'Select a version tag to publish' }
-          gh release create $v latest.zip --verify-tag --title "RSRC $v" --notes "Rotation Solver Reborn 个人修改版 $v"
+          $manifest = (Get-Content pluginmaster.json -Raw | ConvertFrom-Json)[0]
+          $display = ([xml](Get-Content RotationSolver/RotationSolver.csproj -Raw)).Project.PropertyGroup.UpstreamRsrVersion + 'c'
+          gh release create $v latest.zip --verify-tag --title $display --notes $manifest.Changelog
           if ($LASTEXITCODE) { throw 'Release failed' }
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com

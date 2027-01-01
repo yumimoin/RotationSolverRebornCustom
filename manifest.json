@@ -24,6 +24,7 @@
   "LoadPriority": 0,
   "IsTestingExclusive": false,
   "IconUrl": "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/RSR_Icon.png",
+  "Changelog": "翻译文本修正",
   "Punchline": "个人修改版 7.5.8.13c · 彼岸花白名单、自动食物与中文提示",
   "AcceptsFeedback": false
 }
