@@ -9,7 +9,9 @@
 https://raw.githubusercontent.com/yumimoin/RotationSolverRebornCustom/main/pluginmaster.json
 ```
 
-为兼容原版 AutoDuty，本项目沿用内部名 `RotationSolver`。安装前请先停用同名开发插件并移除其加载路径，避免与其他来源的 RSR 同时加载。使用 `/rsr` 或 `/rotation` 打开设置。
+为兼容其他部分引用原版RSR的产检，该版本沿用内部名 `RotationSolver`。安装前请先在卫月内关闭同名插件，避免与其他来源的 RSR 同时加载。检测到原版RSR启用时，插件主界面会显示警告并无法开启循环功能。
+
+使用 `/rsr` 或 `/rotation` 打开设置（参见原版RSR）。
 
 ## 为什么有两个版本号？
 
@@ -26,18 +28,6 @@ GitHub 和插件界面显示 **`7.5.8.13c`**。数字部分沿用上游 RSR 的�
 - 增加按职业设置的战斗中自动进食功能。食物效果不足 5 分钟时尝试续食。
 - 补充中文界面、聊天提示和模式通知，兼容性页面改用本地链接图标。
 - 沿用 RotationSolverCustom 配置。首次运行会将两份默认名单复制到橙月的 pluginConfigs/RotationSolverCustom 目录，更新时保留已存在的名单。旧安装目录中自行修改的名单请先备份并迁移到此目录。
-
-## 从源码构建
-
-Windows x64、.NET 10 SDK、Dalamud API 15。将 DALAMUD_HOME 指向含 Dalamud.dll 的开发依赖目录。在仓库根目录使用 PowerShell 7 执行以下命令。
-
-```powershell
-dotnet restore RotationSolver/RotationSolver.csproj --locked-mode
-dotnet build RotationSolver/RotationSolver.csproj -c Release --no-restore
-./package.ps1 7.5.8.13c
-```
-
-发布新版本时递增项目中的 Version，将 InformationalVersion 设为发布标签，并同步更新插件简介。工作流校验 API 与版本后发布安装包，并更新 main 分支的订阅清单。首次发布使用本地 API 15 构建的安装包。
 
 ## 许可
 
