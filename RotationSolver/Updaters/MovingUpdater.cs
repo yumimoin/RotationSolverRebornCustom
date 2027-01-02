@@ -23,18 +23,34 @@ internal static class MovingUpdater
 	private static bool NeedsLock(float total, float elapsed)
 		=> elapsed < total - Service.Config.SlidecastWindowMs / 1000f;
 
+	private static bool IsMounting => Svc.Condition[ConditionFlag.Mounting] || Svc.Condition[ConditionFlag.Mounting71];
+
+	private static bool AllowsMovement(ActionType type, uint id)
+		=> type == ActionType.Mount
+			|| ((type is ActionType.Action or ActionType.None) && ActionBasicInfo.ActionsNoNeedCasting.Contains(id));
+
 	private static unsafe bool IsHardCast(uint id)
-		=> id != 0 && !ActionBasicInfo.ActionsNoNeedCasting.Contains(id)
+		=> id != 0 && !AllowsMovement(ActionType.Action, id)
 			&& ActionManager.GetAdjustedCastTime(ActionType.Action, id) > Service.Config.SlidecastWindowMs
 			&& !StatusHelper.PlayerHasStatus(true, StatusHelper.SwiftcastStatus);
 
 	// Called when the client actually executes an action, including a queued cast.
-	internal static void OnCastStarted(uint id, float total, float elapsed)
+	internal static void OnCastStarted(ActionType type, uint id, float total, float elapsed)
 	{
 		if (!Service.Config.CombatSlidecast || !Svc.Condition[ConditionFlag.InCombat]
 			|| !DataCenter.IsActivatedIPC() || RotationSolverPlugin.Stopped
-			|| Player.Object is not { IsDead: false } || Svc.Condition[ConditionFlag.OccupiedInEvent]
-			|| id == 0 || ActionBasicInfo.ActionsNoNeedCasting.Contains(id) || !NeedsLock(total, elapsed))
+			|| Player.Object is not { IsDead: false } || Svc.Condition[ConditionFlag.OccupiedInEvent])
+		{
+			return;
+		}
+
+		if (IsMounting || AllowsMovement(type, id))
+		{
+			ReleaseMovement();
+			return;
+		}
+
+		if (type != ActionType.Action || id == 0 || !NeedsLock(total, elapsed))
 		{
 			return;
 		}
@@ -47,7 +63,8 @@ internal static class MovingUpdater
 	internal static unsafe void UpdateCanMove(bool doNextAction)
 	{
 		var player = Player.Object;
-		if (player == null || player.IsDead || Svc.Condition[ConditionFlag.OccupiedInEvent])
+		if (player == null || player.IsDead || Svc.Condition[ConditionFlag.OccupiedInEvent] || IsMounting
+			|| (player.IsCasting && AllowsMovement((ActionType)player.CastActionType, player.CastActionId)))
 		{
 			ReleaseMovement();
 			return;
@@ -61,16 +78,27 @@ internal static class MovingUpdater
 		else if (player.IsCasting && player.CastActionId != 0 && player.TotalCastTime > 0)
 		{
 			_startingUntil = 0;
-			Service.CanMove = ActionBasicInfo.ActionsNoNeedCasting.Contains(player.CastActionId)
-				|| !NeedsLock(player.TotalCastTime, player.CurrentCastTime);
+			Service.CanMove = !NeedsLock(player.TotalCastTime, player.CurrentCastTime);
 			return;
 		}
 		else
 		{
 			var am = ActionManager.Instance();
-			var queued = am != null && am->ActionQueued && am->QueuedActionType == ActionType.Action;
-			var next = queued ? am->QueuedActionId
-				: doNextAction && ActionUpdater.NextAction is IBaseAction skill ? skill.AdjustedID : 0u;
+			uint next = 0;
+			if (am != null && am->ActionQueued)
+			{
+				// A queued mount must not fall through to the rotation's predicted spell.
+				if (AllowsMovement(am->QueuedActionType, am->QueuedActionId))
+				{
+					ReleaseMovement();
+					return;
+				}
+				next = am->QueuedActionType == ActionType.Action ? am->QueuedActionId : 0;
+			}
+			else if (doNextAction && ActionUpdater.NextAction is IBaseAction skill)
+			{
+				next = skill.AdjustedID;
+			}
 			if (Environment.TickCount64 < _startingUntil
 				|| (next != 0 && DataCenter.DefaultGCDRemain <= QueueLeadSeconds && IsHardCast(next)))
 			{
@@ -87,7 +115,7 @@ internal static class MovingUpdater
 
 		if (!slidecast && Svc.Condition[ConditionFlag.Casting])
 		{
-			Service.CanMove = ActionBasicInfo.ActionsNoNeedCasting.Contains(player.CastActionId);
+			Service.CanMove = AllowsMovement((ActionType)player.CastActionType, player.CastActionId);
 			return;
 		}
 
@@ -113,7 +141,7 @@ internal static class MovingUpdater
 			checkCastTime = false;
 		}
 
-		var specialActions = (!slidecast && action != 0 && checkCastTime && Array.IndexOf(ActionBasicInfo.ActionsNoNeedCasting, (uint)action) < 0 && ActionManager.GetAdjustedCastTime(ActionType.Action, (uint)action) > 0)
+		var specialActions = (!slidecast && action != 0 && checkCastTime && !AllowsMovement(ActionType.Action, (uint)action) && ActionManager.GetAdjustedCastTime(ActionType.Action, (uint)action) > 0)
 							  || (cfgFlame && Service.GetAdjustedActionId(ActionID.FlameThrowerPvE) == action)
 							  || (cfgPassage && Service.GetAdjustedActionId(ActionID.PassageOfArmsPvE) == action)
 							  || (cfgImpro && Service.GetAdjustedActionId(ActionID.ImprovisationPvE) == action);

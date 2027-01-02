@@ -12,7 +12,8 @@ public readonly struct ActionBasicInfo
 {
 	internal static readonly uint[] ActionsNoNeedCasting =
 	[
-		5,
+		4, // Mount (generic cast ID, distinct from an individual mount ID)
+		5, // Teleport (existing exemption)
 		(uint)ActionID.PowerfulShotPvP,
 		(uint)ActionID.BlastChargePvP,
 	];

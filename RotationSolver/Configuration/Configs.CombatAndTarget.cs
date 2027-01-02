@@ -114,7 +114,7 @@ internal partial class Configs
 	private static readonly bool _showInfoOnToast = false;
 
 	[UI("滑步咏唱",
-		Description = "战斗中咏唱技能临近执行时预先锁定移动，进入滑步时间后解锁。优先于「咏唱时锁定移动」，仍可使用原有解锁键。",
+		Description = "战斗中咏唱技能临近执行时预先锁定移动，进入滑步时间后解锁。上坐骑、强劲射击和蓄力冲击不锁定移动。优先于「咏唱时锁定移动」，仍可使用原有解锁键。",
 		Filter = AutoActionUsage, Section = 5)]
 	public bool CombatSlidecast { get; set; }
 
