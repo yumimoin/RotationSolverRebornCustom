@@ -217,6 +217,11 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			return true;
 		}
 
+		if (TryMeikyoOpener(out act))
+		{
+			return true;
+		}
+
 		if (NumberOfHostilesInRange >= 3)
 		{
 			switch (STtoAOE)

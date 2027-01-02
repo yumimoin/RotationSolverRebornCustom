@@ -304,10 +304,13 @@ public partial class SamuraiRotation
 		};
 	}
 
+	// During setup, losing a little Kenki is preferable to blocking all four finishers.
+	protected static bool BuildingMeikyoBuffs => HasMeikyoShisui && !HasFugetsuAndFuka && SenCount < 2;
+
 	static partial void ModifyGekkoPvE(ref ActionSetting setting)
 	{
 		setting.ComboIds = [ActionID.JinpuPvE];
-		setting.ActionCheck = () => Kenki <= 90;
+		setting.ActionCheck = () => Kenki <= 90 || BuildingMeikyoBuffs;
 	}
 
 	static partial void ModifyIaijutsuPvE(ref ActionSetting setting)
@@ -318,7 +321,7 @@ public partial class SamuraiRotation
 	static partial void ModifyMangetsuPvE(ref ActionSetting setting)
 	{
 		setting.ComboIds = [ActionID.FukoPvE];
-		setting.ActionCheck = () => Kenki <= 90;
+		setting.ActionCheck = () => Kenki <= 90 || BuildingMeikyoBuffs;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 3,
@@ -327,14 +330,14 @@ public partial class SamuraiRotation
 
 	static partial void ModifyKashaPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => Kenki <= 90;
+		setting.ActionCheck = () => Kenki <= 90 || BuildingMeikyoBuffs;
 		setting.ComboIds = [ActionID.ShifuPvE];
 	}
 
 	static partial void ModifyOkaPvE(ref ActionSetting setting)
 	{
 		setting.ComboIds = [ActionID.FukoPvE];
-		setting.ActionCheck = () => Kenki <= 90;
+		setting.ActionCheck = () => Kenki <= 90 || BuildingMeikyoBuffs;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 3,

@@ -2,7 +2,7 @@
 	<PropertyGroup>
 		<AssemblyName>RotationSolver</AssemblyName>
 		<RootNamespace>RotationSolver</RootNamespace>
-		<Version>7.5.8.20</Version>
+		<Version>7.5.8.21</Version>
 		<UpstreamRsrVersion>7.5.8.13</UpstreamRsrVersion>
 		<InformationalVersion>$(UpstreamRsrVersion)c</InformationalVersion>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
