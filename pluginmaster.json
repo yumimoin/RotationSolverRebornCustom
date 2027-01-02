@@ -3,7 +3,7 @@
     "Author": "The Combat Reborn Team / yumimoin",
     "Name": "Rotation Solver Reborn",
     "InternalName": "RotationSolver",
-    "AssemblyVersion": "7.5.8.20",
+    "AssemblyVersion": "7.5.8.21",
     "Description": "逐帧分析战斗信息，推荐当前最合适的技能。\n\n插件会综合队员和敌人的状态、技能冷却时间、体力与魔力、角色位置、敌人咏唱、连击状态、战斗时长及角色等级等信息，在热键栏高亮推荐技能，也可按设置自动执行。\n\n本插件主要面向日常战斗。零式和绝境战中的特殊机制需要自行判断，请谨慎使用。",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/yumimoin/RotationSolverRebornCustom",
@@ -25,11 +25,11 @@
     "LoadPriority": 0,
     "IconUrl": "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/RSR_Icon.png",
     "Punchline": "个人修改版 7.5.8.13c · 彼岸花白名单、自动食物与中文提示",
-    "Changelog": "修复武士居合术后燕回返可能卡住循环的问题，增加变招识别、重试和异常诊断。",
+    "Changelog": "优化武士明镜止水起手。每次出招重新判断有效目标数，能命中至少 3 个目标时优先满月、樱花，否则优先花车、月光。补齐风月、风花时允许少量剑气溢出。",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/yumimoin/RotationSolverRebornCustom/releases/download/7.5.8.20/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/yumimoin/RotationSolverRebornCustom/releases/download/7.5.8.20/latest.zip",
-    "LastUpdate": 1798810129,
+    "DownloadLinkInstall": "https://github.com/yumimoin/RotationSolverRebornCustom/releases/download/7.5.8.21/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/yumimoin/RotationSolverRebornCustom/releases/download/7.5.8.21/latest.zip",
+    "LastUpdate": 1798899550,
     "IsHide": false
   }
 ]
