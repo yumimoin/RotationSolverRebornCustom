@@ -79,6 +79,10 @@ internal sealed class UpdateNotesWindow : Window
 		}
 
 		_checkedForUpdate = true;
+		if (string.IsNullOrWhiteSpace(Svc.PluginInterface.Manifest?.Changelog))
+		{
+			return;
+		}
 
 		var config = Service.Config;
 		if (string.Equals(config.LastSeenChangelog, _currentVersion, StringComparison.Ordinal))

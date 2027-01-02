@@ -9,7 +9,7 @@ concurrency: rsrc-release
 jobs:
   publish:
     # This package was already built against the local CN API 15 SDK.
-    if: github.ref_name != '7.5.8.16' && github.ref_name != '7.5.8.17' && github.ref_name != '7.5.8.18' && github.ref_name != '7.5.8.19' && github.ref_name != '7.5.8.20' && github.ref_name != '7.5.8.21' && github.ref_name != '7.5.8.22' && github.ref_name != '7.5.8.23'
+    if: github.ref_name != '7.5.8.16' && github.ref_name != '7.5.8.17' && github.ref_name != '7.5.8.18' && github.ref_name != '7.5.8.19' && github.ref_name != '7.5.8.20' && github.ref_name != '7.5.8.21' && github.ref_name != '7.5.8.22' && github.ref_name != '7.5.8.23' && github.ref_name != '7.5.8.24'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +47,7 @@ jobs:
           if ($env:GITHUB_REF_TYPE -ne 'tag') { throw 'Select a version tag to publish' }
           $manifest = (Get-Content pluginmaster.json -Raw | ConvertFrom-Json)[0]
           $display = ([xml](Get-Content RotationSolver/RotationSolver.csproj -Raw)).Project.PropertyGroup.UpstreamRsrVersion + 'c'
-          gh release create $v latest.zip --verify-tag --title $display --notes $manifest.Changelog
+          gh release create $v latest.zip --verify-tag --title $display --notes "$($manifest.Changelog)"
           if ($LASTEXITCODE) { throw 'Release failed' }
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com

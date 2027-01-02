@@ -104,9 +104,9 @@ public sealed unsafe class ActionManagerEx : IDisposable
 
 		try
 		{
-			if (actionType == ActionType.Mount || (actionType == ActionType.Action && self->CastTimeTotal > 0 && self->CastTimeElapsed < self->CastTimeTotal))
+			if (Service.Config.CombatSlidecast && actionType is ActionType.Mount or ActionType.Action)
 			{
-				Updaters.MovingUpdater.OnCastStarted(actionType, actionId, self->CastTimeTotal, self->CastTimeElapsed);
+				Updaters.MovingUpdater.OnActionExecuted(actionType, actionId, self);
 			}
 
 			var adjustment = CooldownDelayTweak.Adjustment;

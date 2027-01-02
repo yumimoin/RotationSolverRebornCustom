@@ -35,7 +35,7 @@ internal static class MovingUpdater
 			&& !StatusHelper.PlayerHasStatus(true, StatusHelper.SwiftcastStatus);
 
 	// Called when the client actually executes an action, including a queued cast.
-	internal static void OnCastStarted(ActionType type, uint id, float total, float elapsed)
+	internal static unsafe void OnActionExecuted(ActionType type, uint id, ActionManager* manager)
 	{
 		if (!Service.Config.CombatSlidecast || !Svc.Condition[ConditionFlag.InCombat]
 			|| !DataCenter.IsActivatedIPC() || RotationSolverPlugin.Stopped
@@ -50,7 +50,31 @@ internal static class MovingUpdater
 			return;
 		}
 
-		if (type != ActionType.Action || id == 0 || !NeedsLock(total, elapsed))
+		if (type != ActionType.Action || id == 0)
+		{
+			return;
+		}
+
+		// An instant action can advance the sequence while the previous cast timer is still visible.
+		// Only the actual casting action may arm the short startup lock.
+		if (!IsHardCast(id))
+		{
+			if (_startingUntil != 0 && Player.Object?.IsCasting != true)
+			{
+				ReleaseMovement();
+			}
+			return;
+		}
+
+		if (manager == null || manager->CastActionType != type
+			|| (manager->CastActionId != id && manager->CastSpellId != id))
+		{
+			return;
+		}
+
+		var total = manager->CastTimeTotal;
+		var elapsed = manager->CastTimeElapsed;
+		if (!NeedsLock(total, elapsed))
 		{
 			return;
 		}
@@ -78,7 +102,9 @@ internal static class MovingUpdater
 		else if (player.IsCasting && player.CastActionId != 0 && player.TotalCastTime > 0)
 		{
 			_startingUntil = 0;
-			Service.CanMove = !NeedsLock(player.TotalCastTime, player.CurrentCastTime);
+			Service.CanMove = !NeedsLock(player.TotalCastTime, player.CurrentCastTime)
+				|| ((ActionType)player.CastActionType == ActionType.Action
+					&& ActionManager.GetAdjustedCastTime(ActionType.Action, player.CastActionId) == 0);
 			return;
 		}
 		else
