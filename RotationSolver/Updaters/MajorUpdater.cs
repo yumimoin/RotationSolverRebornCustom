@@ -45,7 +45,7 @@ internal static class MajorUpdater
 	{
 		if (RotationSolverPlugin.Stopped)
 		{
-			Service.CanMove = true;
+			MovingUpdater.ReleaseMovement();
 			return;
 		}
 
@@ -129,12 +129,12 @@ internal static class MajorUpdater
 			}
 			else
 			{
-				Service.CanMove = true;
+				MovingUpdater.ReleaseMovement();
 			}
 		}
 		catch (Exception ex)
 		{
-			Service.CanMove = true;
+			MovingUpdater.ReleaseMovement();
 			LogOnce("MovingUpdater.UpdateCanMove Exception", ex);
 		}
 	}
@@ -153,7 +153,7 @@ internal static class MajorUpdater
 			Run("Wrath_IPCSubscriber.Release", Wrath_IPCSubscriber.Release);
 		}
 
-		Service.CanMove = true;
+		MovingUpdater.ReleaseMovement();
 
 		if (Svc.Condition[ConditionFlag.BetweenAreas])
 		{
@@ -188,7 +188,7 @@ internal static class MajorUpdater
 			if (_wasStateActive)
 			{
 				_wasStateActive = false;
-				Service.CanMove = true;
+				MovingUpdater.ReleaseMovement();
 				Run("(RSRActivatedCore): Wrath_IPCSubscriber.Release", Wrath_IPCSubscriber.Release);
 			}
 
@@ -246,7 +246,7 @@ internal static class MajorUpdater
 		else if (_wasStateActive)
 		{
 			_wasStateActive = false;
-			Service.CanMove = true;
+			MovingUpdater.ReleaseMovement();
 			Run("(RSRActivatedCore): Wrath_IPCSubscriber.Release", Wrath_IPCSubscriber.Release);
 		}
 
@@ -451,7 +451,7 @@ internal static class MajorUpdater
 	{
 		Svc.Framework.Update -= OnUpdate;
 
-		Service.CanMove = true;
+		MovingUpdater.ReleaseMovement();
 		try
 		{
 			Wrath_IPCSubscriber.Release();

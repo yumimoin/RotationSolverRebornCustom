@@ -104,6 +104,11 @@ public sealed unsafe class ActionManagerEx : IDisposable
 
 		try
 		{
+			if (actionType == ActionType.Action && self->CastTimeTotal > 0 && self->CastTimeElapsed < self->CastTimeTotal)
+			{
+				Updaters.MovingUpdater.OnCastStarted(actionId, self->CastTimeTotal, self->CastTimeElapsed);
+			}
+
 			var adjustment = CooldownDelayTweak.Adjustment;
 			if (adjustment > 0)
 			{

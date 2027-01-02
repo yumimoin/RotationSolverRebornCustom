@@ -8,22 +8,75 @@ namespace RotationSolver.Updaters;
 
 internal static class MovingUpdater
 {
+	// Queue acceptance can precede execution by an entire slide window.
+	// Only stop movement near execution, then bridge the player cast snapshot.
+	private const float QueueLeadSeconds = 0.08f;
+	private const int CastStartTimeoutMs = 250;
+	private static long _startingUntil;
+
+	internal static void ReleaseMovement()
+	{
+		_startingUntil = 0;
+		Service.CanMove = true;
+	}
+
+	private static bool NeedsLock(float total, float elapsed)
+		=> elapsed < total - Service.Config.SlidecastWindowMs / 1000f;
+
+	private static unsafe bool IsHardCast(uint id)
+		=> id != 0 && !ActionBasicInfo.ActionsNoNeedCasting.Contains(id)
+			&& ActionManager.GetAdjustedCastTime(ActionType.Action, id) > Service.Config.SlidecastWindowMs
+			&& !StatusHelper.PlayerHasStatus(true, StatusHelper.SwiftcastStatus);
+
+	// Called when the client actually executes an action, including a queued cast.
+	internal static void OnCastStarted(uint id, float total, float elapsed)
+	{
+		if (!Service.Config.CombatSlidecast || !Svc.Condition[ConditionFlag.InCombat]
+			|| !DataCenter.IsActivatedIPC() || RotationSolverPlugin.Stopped
+			|| Player.Object is not { IsDead: false } || Svc.Condition[ConditionFlag.OccupiedInEvent]
+			|| id == 0 || ActionBasicInfo.ActionsNoNeedCasting.Contains(id) || !NeedsLock(total, elapsed))
+		{
+			return;
+		}
+
+		var remaining = (total - elapsed) * 1000 - Service.Config.SlidecastWindowMs;
+		_startingUntil = Environment.TickCount64 + Math.Min(CastStartTimeoutMs, (int)Math.Ceiling(remaining));
+		Service.CanMove = false;
+	}
+
 	internal static unsafe void UpdateCanMove(bool doNextAction)
 	{
 		var player = Player.Object;
-		if (player == null || Svc.Condition[ConditionFlag.OccupiedInEvent])
+		if (player == null || player.IsDead || Svc.Condition[ConditionFlag.OccupiedInEvent])
 		{
-			Service.CanMove = true;
+			ReleaseMovement();
 			return;
 		}
 
 		var slidecast = Service.Config.CombatSlidecast && Svc.Condition[ConditionFlag.InCombat];
-		if (slidecast && player.IsCasting)
+		if (!slidecast)
 		{
-			Service.CanMove = player.CastActionId == 0 || player.IsDead
-				|| ActionBasicInfo.ActionsNoNeedCasting.Contains(player.CastActionId)
-				|| player.CurrentCastTime >= player.TotalCastTime - Service.Config.SlidecastWindowMs / 1000f;
+			_startingUntil = 0;
+		}
+		else if (player.IsCasting && player.CastActionId != 0 && player.TotalCastTime > 0)
+		{
+			_startingUntil = 0;
+			Service.CanMove = ActionBasicInfo.ActionsNoNeedCasting.Contains(player.CastActionId)
+				|| !NeedsLock(player.TotalCastTime, player.CurrentCastTime);
 			return;
+		}
+		else
+		{
+			var am = ActionManager.Instance();
+			var queued = am != null && am->ActionQueued && am->QueuedActionType == ActionType.Action;
+			var next = queued ? am->QueuedActionId
+				: doNextAction && ActionUpdater.NextAction is IBaseAction skill ? skill.AdjustedID : 0u;
+			if (Environment.TickCount64 < _startingUntil
+				|| (next != 0 && DataCenter.DefaultGCDRemain <= QueueLeadSeconds && IsHardCast(next)))
+			{
+				Service.CanMove = false;
+				return;
+			}
 		}
 
 		if (!Service.Config.PoslockCasting)
